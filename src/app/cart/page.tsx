@@ -6,15 +6,20 @@ import { useCart } from "@/lib/cart-context";
 import { products, formatLkr } from "@/lib/data";
 import { ProductArt } from "@/components/ProductArt";
 import { assetPath } from "@/lib/asset-path";
+import { shippingFor } from "@/lib/store";
+import { FreeShippingNote } from "@/components/FreeShippingNote";
 
 export default function CartPage() {
-  const { lines, updateQuantity, removeItem, subtotalLkr } = useCart();
+  const { lines, updateQuantity, removeItem, subtotalLkr, hydrated } = useCart();
+  const shipping = shippingFor(subtotalLkr);
+
+  if (!hydrated) return <div className="py-40" />;
 
   if (lines.length === 0) {
     return (
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 text-center">
+      <div className="mx-auto max-w-[1280px] px-4 py-24 text-center">
         <ShoppingBag className="h-10 w-10 mx-auto text-ink-soft" />
-        <h1 className="font-display text-2xl mt-5">Your bag is empty</h1>
+        <h1 className="font-retail text-2xl uppercase tracking-tight mt-5">Your bag is empty</h1>
         <p className="text-sm text-ink-soft mt-2">Looks like you haven&apos;t added anything yet.</p>
         <Link href="/shop" className="btn-primary inline-block mt-7 px-7 py-3 rounded-full text-sm">
           Start shopping
@@ -24,8 +29,8 @@ export default function CartPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <h1 className="font-display text-3xl sm:text-4xl mb-10">Your bag</h1>
+    <div className="mx-auto max-w-[1280px] px-4 py-10 sm:py-14">
+      <h1 className="font-retail text-2xl sm:text-3xl uppercase tracking-tight mb-8">Your bag</h1>
 
       <div className="grid lg:grid-cols-3 gap-10">
         <div className="lg:col-span-2 divide-y divide-ink/10">
@@ -41,13 +46,13 @@ export default function CartPage() {
                     <img
                       src={assetPath(product.image)}
                       alt={product.name}
-                      className="w-24 h-28 sm:w-28 sm:h-32 rounded-xl bg-cream-deep object-contain"
+                      className="w-24 h-24 sm:w-32 sm:h-32 bg-cream-deep object-cover"
                     />
                   ) : (
                     <ProductArt
                       motif={product.motif}
                       palette={product.palette}
-                      className="w-24 h-28 sm:w-28 sm:h-32 rounded-xl bg-cream-deep"
+                      className="w-24 h-24 sm:w-32 sm:h-32 bg-cream-deep"
                     />
                   )}
                 </Link>
@@ -57,7 +62,10 @@ export default function CartPage() {
                       <Link href={`/product/${product.slug}`} className="text-sm font-medium hover:text-rose">
                         {product.name}
                       </Link>
-                      <p className="text-xs text-ink-soft mt-0.5">{variant.label}</p>
+                      <p className="text-xs text-ink-soft mt-0.5">
+                        {product.brand} · {variant.label}
+                      </p>
+                      {!variant.inStock && <p className="text-xs text-rose mt-1">Out of stock — remove to check out</p>}
                     </div>
                     <button
                       onClick={() => removeItem(line.productId, line.variantId)}
@@ -86,8 +94,11 @@ export default function CartPage() {
         </div>
 
         <div className="lg:col-span-1">
-          <div className="rounded-2xl bg-cream-deep p-6 sticky top-28">
-            <h2 className="font-display text-lg mb-5">Order summary</h2>
+          <div className="rounded-sm bg-cream-deep p-6 lg:sticky lg:top-40">
+            <h2 className="font-bold text-lg mb-4">Order summary</h2>
+            <div className="mb-5">
+              <FreeShippingNote subtotalLkr={subtotalLkr} />
+            </div>
             <div className="space-y-2.5 text-sm">
               <div className="flex justify-between text-ink-soft">
                 <span>Subtotal</span>
@@ -95,12 +106,12 @@ export default function CartPage() {
               </div>
               <div className="flex justify-between text-ink-soft">
                 <span>Shipping</span>
-                <span>Calculated at checkout</span>
+                <span>{shipping === 0 ? "Free" : formatLkr(shipping)}</span>
               </div>
             </div>
             <div className="border-t border-ink/10 mt-4 pt-4 flex justify-between font-semibold">
-              <span>Estimated total</span>
-              <span>{formatLkr(subtotalLkr)}</span>
+              <span>Total</span>
+              <span>{formatLkr(subtotalLkr + shipping)}</span>
             </div>
             <Link
               href="/checkout"

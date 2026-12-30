@@ -8,27 +8,28 @@ import { products, formatLkr } from "@/lib/data";
 import { ProductArt } from "@/components/ProductArt";
 import { assetPath } from "@/lib/asset-path";
 import { cn } from "@/lib/cn";
+import { shippingFor, STORE } from "@/lib/store";
 import { Lock, ShoppingBag } from "lucide-react";
 
 type PaymentMethod = "koko" | "dialog-genie" | "cod";
 
-const SHIPPING_FLAT_LKR = 450;
-
 export default function CheckoutPage() {
-  const { lines, subtotalLkr, clear } = useCart();
+  const { lines, subtotalLkr, clear, hydrated } = useCart();
   const router = useRouter();
   const [payment, setPayment] = useState<PaymentMethod>("koko");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const shipping = lines.length > 0 ? SHIPPING_FLAT_LKR : 0;
+  const shipping = shippingFor(subtotalLkr);
   const total = subtotalLkr + shipping;
 
-  if (lines.length === 0) {
+  if (!hydrated) return <div className="py-40" />;
+
+  if (lines.length === 0 && !submitting) {
     return (
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 text-center">
+      <div className="mx-auto max-w-[1280px] px-4 py-24 text-center">
         <ShoppingBag className="h-10 w-10 mx-auto text-ink-soft" />
-        <h1 className="font-display text-2xl mt-5">Nothing to check out yet</h1>
+        <h1 className="font-retail text-2xl uppercase tracking-tight mt-5">Nothing to check out yet</h1>
         <Link href="/shop" className="btn-primary inline-block mt-7 px-7 py-3 rounded-full text-sm">
           Browse products
         </Link>
@@ -77,8 +78,8 @@ export default function CheckoutPage() {
         setSubmitting(false);
         return;
       }
+      router.push(`/checkout/success?order=${data.orderId}`);
       clear();
-      router.push("/checkout/success");
     } catch {
       setError("Something went wrong. Please try again.");
       setSubmitting(false);
@@ -86,27 +87,27 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <h1 className="font-display text-3xl sm:text-4xl mb-10">Checkout</h1>
+    <div className="mx-auto max-w-[1280px] px-4 py-10 sm:py-14">
+      <h1 className="font-retail text-2xl sm:text-3xl uppercase tracking-tight mb-8">Checkout</h1>
 
       <form onSubmit={handleSubmit} className="grid lg:grid-cols-3 gap-10">
-        <div className="lg:col-span-2 space-y-10">
+        <div className="order-2 lg:order-1 lg:col-span-2 space-y-10">
           <section>
-            <h2 className="font-display text-lg mb-4">Contact</h2>
+            <h2 className="font-bold text-lg mb-4">Contact</h2>
             <div className="grid sm:grid-cols-2 gap-4">
-              <input required name="fullName" placeholder="Full name" className="input" />
-              <input required name="email" type="email" placeholder="Email address" className="input" />
-              <input required name="phone" type="tel" placeholder="Phone number" className="input sm:col-span-2" />
+              <input required name="fullName" autoComplete="name" aria-label="Full name" placeholder="Full name" className="input" />
+              <input required name="email" type="email" autoComplete="email" aria-label="Email address" placeholder="Email address" className="input" />
+              <input required name="phone" type="tel" autoComplete="tel" inputMode="tel" pattern="[0-9+ ()\-]{9,}" title="Enter a phone number we can reach you on" aria-label="Phone number" placeholder="Phone number (e.g. 071 234 5678)" className="input sm:col-span-2" />
             </div>
           </section>
 
           <section>
-            <h2 className="font-display text-lg mb-4">Shipping address</h2>
+            <h2 className="font-bold text-lg mb-4">Shipping address</h2>
             <div className="grid sm:grid-cols-2 gap-4">
-              <input required name="address" placeholder="Address" className="input sm:col-span-2" />
-              <input required name="city" placeholder="City" className="input" />
-              <input required name="postalCode" placeholder="Postal code" className="input" />
-              <select required name="province" className="input sm:col-span-2" defaultValue="">
+              <input required name="address" autoComplete="street-address" aria-label="Address" placeholder="Address" className="input sm:col-span-2" />
+              <input required name="city" autoComplete="address-level2" aria-label="City" placeholder="City" className="input" />
+              <input required name="postalCode" autoComplete="postal-code" inputMode="numeric" aria-label="Postal code" placeholder="Postal code" className="input" />
+              <select required name="province" aria-label="Province" className="input sm:col-span-2" defaultValue="">
                 <option value="" disabled>Province</option>
                 <option>Western</option>
                 <option>Central</option>
@@ -122,7 +123,7 @@ export default function CheckoutPage() {
           </section>
 
           <section>
-            <h2 className="font-display text-lg mb-4">Payment method</h2>
+            <h2 className="font-bold text-lg mb-4">Payment method</h2>
             <div className="space-y-3">
               {(
                 [
@@ -134,8 +135,8 @@ export default function CheckoutPage() {
                 <label
                   key={opt.id}
                   className={cn(
-                    "flex items-center gap-4 rounded-2xl border px-5 py-4 cursor-pointer transition-colors",
-                    payment === opt.id ? "border-rose bg-blush/40" : "border-ink/15"
+                    "flex items-center gap-4 rounded-sm border px-5 py-4 cursor-pointer transition-colors",
+                    payment === opt.id ? "border-ink ring-1 ring-ink" : "border-ink/15"
                   )}
                 >
                   <input
@@ -143,7 +144,7 @@ export default function CheckoutPage() {
                     name="payment"
                     checked={payment === opt.id}
                     onChange={() => setPayment(opt.id)}
-                    className="h-4 w-4 text-rose focus:ring-rose"
+                    className="h-4 w-4 accent-ink"
                   />
                   <div>
                     <p className="text-sm font-medium">{opt.label}</p>
@@ -154,7 +155,7 @@ export default function CheckoutPage() {
             </div>
           </section>
 
-          {error && <p className="text-sm text-rose">{error}</p>}
+          {error && <p className="text-sm text-rose" role="alert">{error}</p>}
 
           <button
             type="submit"
@@ -165,9 +166,9 @@ export default function CheckoutPage() {
           </button>
         </div>
 
-        <div className="lg:col-span-1">
-          <div className="rounded-2xl bg-cream-deep p-6 sticky top-28">
-            <h2 className="font-display text-lg mb-5">Order summary</h2>
+        <div className="order-1 lg:order-2 lg:col-span-1">
+          <div className="rounded-sm bg-cream-deep p-6 lg:sticky lg:top-40">
+            <h2 className="font-bold text-lg mb-5">Order summary</h2>
             <div className="space-y-4 max-h-64 overflow-y-auto pr-1 scrollbar-none">
               {lines.map((line) => {
                 const product = products.find((p) => p.id === line.productId);
@@ -180,10 +181,10 @@ export default function CheckoutPage() {
                       <img
                         src={assetPath(product.image)}
                         alt={product.name}
-                        className="w-14 h-16 rounded-lg bg-cream shrink-0 object-contain"
+                        className="w-14 h-14 bg-cream shrink-0 object-cover"
                       />
                     ) : (
-                      <ProductArt motif={product.motif} palette={product.palette} className="w-14 h-16 rounded-lg bg-cream shrink-0" />
+                      <ProductArt motif={product.motif} palette={product.palette} className="w-14 h-14 bg-cream shrink-0" />
                     )}
                     <div className="flex-1 min-w-0 text-sm">
                       <p className="truncate">{product.name}</p>
@@ -201,7 +202,7 @@ export default function CheckoutPage() {
               </div>
               <div className="flex justify-between text-ink-soft">
                 <span>Shipping</span>
-                <span>{formatLkr(shipping)}</span>
+                <span>{shipping === 0 ? "Free" : formatLkr(shipping)}</span>
               </div>
               <div className="flex justify-between font-semibold text-base pt-2 border-t border-ink/10">
                 <span>Total</span>
@@ -216,7 +217,7 @@ export default function CheckoutPage() {
               <Lock className="h-4 w-4" /> {submitting ? "Placing order…" : "Place order"}
             </button>
             <p className="text-[11px] text-ink-soft text-center mt-3">
-              Payments are processed securely by Koko / Dialog Genie.
+              No payment is taken on this page. Need help? Call {STORE.phone}.
             </p>
           </div>
         </div>

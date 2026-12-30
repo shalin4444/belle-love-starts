@@ -1,55 +1,76 @@
-import { assetPath } from "@/lib/asset-path";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { brands, products } from "@/lib/data";
+import { STORE } from "@/lib/store";
+import { SocialIcons } from "@/components/SocialIcons";
 
-export const metadata = { title: "Our Story | Belle Love Starts" };
+export const metadata: Metadata = { title: "About us | Belle Love Starts" };
+
+// Customer messages published on the About page of bellelovestarts.com.
+const testimonials = [
+  {
+    name: "Dilma",
+    text: "Quick professional and friendly service, authentic products as always. Most beautiful thing they did is leaving a little complimentary product in my package. During such a financial crisis, they did that. Thank you for sharing that love ❤",
+  },
+  { name: "Rangika", text: "Best authentic products. Fast delivery. Friendly customer service." },
+];
 
 export default function AboutPage() {
+  const facts = [
+    { value: `${products.length}+`, label: "Products" },
+    { value: `${brands.length}`, label: "Brands" },
+    { value: "24/7", label: "Customer support" },
+    { value: "Island-wide", label: "Delivery" },
+  ];
+
   return (
     <div>
-      <section className="texture-veil bg-cream-deep">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
-          <span className="text-xs uppercase tracking-[0.2em] text-rose font-bold">Our story</span>
-          <h1 className="font-retail text-3xl sm:text-5xl uppercase mt-4 leading-tight">
-            Beauty should feel like
-            <br />a small, daily kindness to yourself.
-          </h1>
+      <div className="bg-blush">
+        <div className="mx-auto max-w-[1280px] px-4 py-14 text-center sm:py-20">
+          <h1 className="font-retail text-3xl sm:text-4xl uppercase tracking-tight">Welcome to Belle</h1>
+          <p className="mx-auto mt-3 max-w-xl text-sm sm:text-base">
+            Skincare, haircare, makeup, fragrance and wellness from the brands you know, delivered across Sri Lanka from
+            Colombo.
+          </p>
+          <Link href="/shop" className="btn-primary mt-6 inline-block rounded-full px-8 py-3 text-sm font-bold">
+            Shop now
+          </Link>
         </div>
-      </section>
+      </div>
 
-      <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-6 text-ink-soft leading-relaxed">
-        <p>
-          Belle Love Starts began with a simple frustration: finding beauty products that were
-          genuinely gentle, honestly priced, and made with ingredients you could actually pronounce.
-          What started as a small personal project has grown into a considered edit of skincare,
-          makeup, fragrance and more, each piece chosen for what it does, not just how it looks on a
-          shelf.
-        </p>
-        <p>
-          Every formula is cruelty-free, and we work with a small number of partners we trust rather
-          than chasing every new trend. We&apos;d rather sell you five things you&apos;ll finish the
-          bottle of than fifty you won&apos;t.
-        </p>
-        <p>
-          We&apos;re based in Sri Lanka and ship island-wide, with local payment options built in from
-          day one, because beautiful products should be easy to get, too.
-        </p>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20 grid sm:grid-cols-3 gap-6">
-        {[
-          { image: "/products/medik8-c-tetra-radiance-serum.webp", title: "Considered formulas", text: "Fewer ingredients, chosen on purpose." },
-          { image: "/products/sudocrem-antiseptic-healing-cream.webp", title: "Honest pricing", text: "No inflated discounts, ever." },
-          { image: "/products/victorias-secret-passion-flowers-mist-250ml.webp", title: "Made to last", text: "Full-size products you&apos;ll actually finish." },
-        ].map((v) => (
-          <div key={v.title} className="rounded-md bg-cream-deep p-7">
-            <div className="h-20 w-16 mb-4 rounded-md overflow-hidden bg-cream">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={assetPath(v.image)} alt={v.title} className="h-full w-full object-cover" />
+      <div className="mx-auto max-w-[1280px] px-4">
+        <dl className="grid grid-cols-2 gap-4 py-10 md:grid-cols-4">
+          {facts.map((f) => (
+            <div key={f.label} className="flex flex-col-reverse justify-center rounded-sm border border-line p-5 text-center">
+              <dt className="mt-1 text-xs text-ink-soft">{f.label}</dt>
+              <dd className="font-retail whitespace-nowrap text-xl sm:text-2xl">{f.value}</dd>
             </div>
-            <h3 className="font-retail uppercase text-base tracking-tight">{v.title}</h3>
-            <p className="text-sm text-ink-soft mt-1.5">{v.text}</p>
-          </div>
-        ))}
-      </section>
+          ))}
+        </dl>
+
+        <section className="pb-10">
+          <h2 className="mb-4 text-xl font-bold">What our customers say</h2>
+          <ul className="grid gap-4 md:grid-cols-2">
+            {testimonials.map((t) => (
+              <li key={t.name}>
+                <figure className="h-full rounded-sm bg-cream-deep p-6">
+                  <blockquote className="text-sm leading-relaxed">“{t.text}”</blockquote>
+                  <figcaption className="mt-3 text-sm font-bold">{t.name}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="border-t border-line py-10 text-center">
+          <h2 className="text-xl font-bold">Stay in touch</h2>
+          <p className="mt-2 text-sm text-ink-soft">
+            Call <a href={STORE.phoneHref} className="underline">{STORE.phone}</a> or{" "}
+            <Link href="/contact" className="underline">send us a message</Link>.
+          </p>
+          <SocialIcons className="mt-4 justify-center" />
+        </section>
+      </div>
     </div>
   );
 }

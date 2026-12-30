@@ -1,114 +1,120 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { assetPath } from "@/lib/asset-path";
+import { cn } from "@/lib/cn";
 
 const slides = [
   {
-    eyebrow: "Beauty Insider Exclusive",
-    title: "Extra 20% Off Sale Items",
-    body: "Use code ENJOY20. Free island-wide delivery on every order.",
-    cta: "Shop sale",
-    href: "/shop",
-    image: "/marketing/sale-banner.webp",
+    title: "Save More on Sale Picks",
+    body: "Extra 20% off sale items.",
+    href: "/shop?sale=1",
+    image: "slide-sale",
+    alt: "Belle Love Starts exclusive: extra 20% off sale items",
+    panel: "bg-rose-dark text-cream",
   },
   {
-    eyebrow: "New Season Edit",
-    title: "The Niacinamide Edit",
-    body: "Barrier-loving serums and dew drops for a glow that lasts all day.",
-    cta: "Shop skincare",
+    title: "Drink It All In",
+    body: "Serums, cleansers and moisturisers for plump, rested skin.",
     href: "/shop?category=skincare",
-    image: "/marketing/niacinamide-banner.webp",
+    image: "hero",
+    alt: "The Ordinary hyaluronic acid serum beside green leaves",
+    panel: "bg-ink text-cream",
   },
   {
-    eyebrow: "Just Landed",
-    title: "Find Your Signature Scent",
-    body: "Layer-ready eau de parfums, discovery sets and travel sprays.",
-    cta: "Shop fragrance",
+    title: "Your Next Signature Mist",
+    body: "Light, layerable body mists for every mood.",
     href: "/shop?category=fragrance",
-    image: "/marketing/fragrance-banner.webp",
+    image: "slide-fragrance",
+    alt: "Three Victoria's Secret fragrance mists",
+    panel: "bg-blush text-ink",
   },
   {
-    eyebrow: "Loved Again and Again",
-    title: "Shop Bestsellers",
-    body: "The serums, cleansers and creams our customers keep repurchasing.",
-    cta: "Shop bestsellers",
-    href: "/shop",
-    image: "/marketing/bestsellers-banner.webp",
+    title: "Smooth Operators",
+    body: "Shampoos for dry, curly and damaged hair.",
+    href: "/shop?category=haircare",
+    image: "slide-hair",
+    alt: "Three OGX shampoo bottles",
+    panel: "bg-gold-soft text-ink",
   },
   {
-    eyebrow: "Beauty From Within",
-    title: "Wellness, Inside Out",
-    body: "Supplements and tonics to support skin, hair and nails.",
-    cta: "Shop wellness",
+    title: "Glow From Within",
+    body: "Vitamins and daily supplements to round out your routine.",
     href: "/shop?category=wellness",
-    image: "/marketing/wellness-banner.webp",
+    image: "slide-wellness",
+    alt: "Wellwoman, Goli and Boots supplements",
+    panel: "bg-ink text-cream",
   },
 ];
 
+/** Edge-to-edge strip of campaign cards: 3:2 photo on top, coloured copy block below. */
 export function Hero() {
-  const scrollerRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLUListElement>(null);
+  const [canScroll, setCanScroll] = useState({ back: false, forward: false });
 
-  const scrollByAmount = (dir: 1 | -1) => {
+  const update = useCallback(() => {
     const el = scrollerRef.current;
     if (!el) return;
-    const amount = Math.min(el.clientWidth * 0.85, 480);
-    el.scrollBy({ left: dir * amount, behavior: "smooth" });
+    setCanScroll({
+      back: el.scrollLeft > 4,
+      forward: el.scrollLeft + el.clientWidth < el.scrollWidth - 4,
+    });
+  }, []);
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    // Fires once on observe, then on every resize.
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [update]);
+
+  const scroll = (dir: 1 | -1) => {
+    const el = scrollerRef.current;
+    const card = el?.firstElementChild as HTMLElement | null;
+    if (!el || !card) return;
+    el.scrollBy({ left: dir * (card.offsetWidth + 8), behavior: "smooth" });
   };
 
+  const arrow =
+    "hidden sm:flex absolute top-1/2 -translate-y-1/2 h-12 w-12 items-center justify-center rounded-full bg-cream text-ink shadow-[0_2px_10px_rgba(0,0,0,0.25)]";
+
   return (
-    <section className="relative">
-      <div
+    <section aria-label="Featured campaigns" className="relative pt-4">
+      <h1 className="sr-only">Belle Love Starts</h1>
+      <ul
         ref={scrollerRef}
-        className="flex overflow-x-auto scrollbar-none snap-x snap-mandatory scroll-smooth"
+        onScroll={update}
+        className="flex gap-2 overflow-x-auto scrollbar-none snap-x snap-mandatory"
       >
         {slides.map((s) => (
-          <Link
-            key={s.title}
-            href={s.href}
-            className="group relative shrink-0 snap-start overflow-hidden rounded-sm aspect-[3/4] w-[64vw] sm:w-[36vw] lg:w-[22vw] xl:w-[18vw]"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={assetPath(s.image)}
-              alt={s.title}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-              <span className="block text-[10px] font-bold uppercase tracking-[0.15em] mb-1.5 text-cream/85">
-                {s.eyebrow}
-              </span>
-              <h2 className="font-retail text-base sm:text-lg uppercase leading-tight mb-1.5 text-cream">
-                {s.title}
-              </h2>
-              <p className="text-xs mb-3 max-w-[26ch] text-cream/80">{s.body}</p>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-cream group-hover:gap-2.5 transition-all">
-                {s.cta} <span aria-hidden>›</span>
-              </span>
-            </div>
-          </Link>
+          <li key={s.image} className="flex w-[360px] max-w-[85vw] lg:w-[545px] shrink-0 snap-start">
+            <Link href={s.href} className="group flex w-full flex-col overflow-hidden rounded-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={assetPath(`/home/${s.image}.webp`)} alt={s.alt} className="aspect-[3/2] w-full object-cover" />
+              <div className={cn("flex-1 px-5 py-5", s.panel)}>
+                <h2 className="text-xl lg:text-2xl font-bold leading-tight">{s.title}</h2>
+                <p className="mt-2 text-sm lg:text-base">{s.body}</p>
+                <p className="mt-3 text-sm font-bold uppercase group-hover:underline">Shop now ▸</p>
+              </div>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <button
-        type="button"
-        onClick={() => scrollByAmount(-1)}
-        aria-label="Previous slide"
-        className="hidden sm:flex absolute left-3 top-[30%] -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-cream/90 shadow-md hover:bg-cream transition-colors"
-      >
-        <ChevronLeft className="h-5 w-5 text-ink" />
-      </button>
-      <button
-        type="button"
-        onClick={() => scrollByAmount(1)}
-        aria-label="Next slide"
-        className="hidden sm:flex absolute right-3 top-[30%] -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-cream/90 shadow-md hover:bg-cream transition-colors"
-      >
-        <ChevronRight className="h-5 w-5 text-ink" />
-      </button>
+      {canScroll.back && (
+        <button type="button" onClick={() => scroll(-1)} aria-label="Previous slide" className={`${arrow} left-4`}>
+          <ChevronLeft className="h-6 w-6" />
+        </button>
+      )}
+      {canScroll.forward && (
+        <button type="button" onClick={() => scroll(1)} aria-label="Next slide" className={`${arrow} right-4`}>
+          <ChevronRight className="h-6 w-6" />
+        </button>
+      )}
     </section>
   );
 }

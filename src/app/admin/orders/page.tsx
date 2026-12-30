@@ -31,7 +31,7 @@ export default function AdminOrdersPage() {
 
   return (
     <div>
-      <p className="text-sm text-ink-soft mb-6">{total} orders</p>
+      <p className="text-sm text-ink-soft mb-6">{total} {total === 1 ? "order" : "orders"}</p>
       {orders === null ? (
         <p className="text-sm text-ink-soft">Loading…</p>
       ) : orders.length === 0 ? (

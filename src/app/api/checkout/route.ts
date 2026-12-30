@@ -3,8 +3,7 @@ import { inArray } from "drizzle-orm";
 import { db } from "@/db/client";
 import { products, productVariants, orders, orderItems } from "@/db/schema";
 import { auth } from "@/auth";
-
-const SHIPPING_FLAT_LKR = 450;
+import { shippingFor } from "@/lib/store";
 
 interface CheckoutLine {
   slug: string;
@@ -104,7 +103,7 @@ export async function POST(req: Request) {
   }
 
   const subtotalLkr = resolved.reduce((sum, l) => sum + l.unitPriceLkr * l.quantity, 0);
-  const shippingLkr = SHIPPING_FLAT_LKR;
+  const shippingLkr = shippingFor(subtotalLkr);
   const totalLkr = subtotalLkr + shippingLkr;
 
   const [order] = await db
@@ -112,7 +111,7 @@ export async function POST(req: Request) {
     .values({
       userId: session?.user?.id ?? null,
       guestEmail: session?.user ? null : shipping.email!,
-      status: "paid", // mock checkout: no real payment gateway is called yet
+      status: "pending", // no payment gateway is connected, so nothing has been paid
       subtotalLkr,
       shippingLkr,
       totalLkr,

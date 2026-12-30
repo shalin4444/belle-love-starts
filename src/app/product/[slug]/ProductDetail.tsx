@@ -3,11 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Product } from "@/lib/types";
-import { formatLkr } from "@/lib/data";
+import { categories, formatLkr } from "@/lib/data";
 import { assetPath } from "@/lib/asset-path";
 import { ProductArt } from "@/components/ProductArt";
+import { LoveButton } from "@/components/LoveButton";
 import { useCart } from "@/lib/cart-context";
-import { Star, Minus, Plus, Truck, ShieldCheck, ChevronRight } from "lucide-react";
+import { Rating } from "@/components/Rating";
+import { descriptionSections } from "@/lib/description";
+import { FREE_SHIPPING_OVER_LKR } from "@/lib/store";
+import { Minus, Plus, Truck, ShieldCheck, RotateCcw, ChevronRight, ChevronDown } from "lucide-react";
 
 export function ProductDetail({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -27,20 +31,24 @@ export function ProductDetail({ product }: { product: Product }) {
     <div>
       <nav className="flex items-center gap-1.5 text-xs text-ink-soft mb-8">
         <Link href="/" className="hover:text-rose">Home</Link>
-        <ChevronRight className="h-3 w-3" />
+        <ChevronRight className="h-3 w-3 shrink-0" />
         <Link href="/shop" className="hover:text-rose">Shop</Link>
-        <ChevronRight className="h-3 w-3" />
-        <span className="text-ink">{product.name}</span>
+        <ChevronRight className="h-3 w-3 shrink-0" />
+        <Link href={`/shop?category=${product.category}`} className="hover:text-rose whitespace-nowrap">
+          {categories.find((c) => c.id === product.category)?.label}
+        </Link>
+        <ChevronRight className="h-3 w-3 shrink-0" />
+        <span className="text-ink truncate">{product.name}</span>
       </nav>
 
       <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
-        <div className="rounded-md bg-cream-deep overflow-hidden">
+        <div className="self-start overflow-hidden bg-cream-deep lg:sticky lg:top-40">
           {product.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={assetPath(product.image)}
               alt={product.name}
-              className="aspect-square w-full object-contain"
+              className="aspect-square w-full object-cover"
             />
           ) : (
             <ProductArt motif={product.motif} palette={product.palette} className="aspect-square" />
@@ -71,19 +79,7 @@ export function ProductDetail({ product }: { product: Product }) {
           <h1 className="font-retail text-2xl sm:text-3xl text-ink leading-tight mt-1">{product.name}</h1>
           {product.sku && <p className="text-ink-soft/60 mt-1 text-xs">SKU: {product.sku}</p>}
 
-          <div className="flex items-center gap-2 mt-3 text-sm">
-            <div className="flex items-center gap-0.5">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star
-                  key={i}
-                  className={`h-3.5 w-3.5 ${i < Math.round(product.rating) ? "fill-gold text-gold" : "text-ink/20"}`}
-                />
-              ))}
-            </div>
-            <span className="text-ink-soft">
-              {product.rating} ({product.reviewCount} reviews)
-            </span>
-          </div>
+          <Rating rating={product.rating} count={product.reviewCount} className="mt-3" />
 
           <div className="mt-6 flex items-baseline gap-3">
             <span className="text-2xl font-semibold text-ink">{formatLkr(variant.priceLkr)}</span>
@@ -91,18 +87,6 @@ export function ProductDetail({ product }: { product: Product }) {
               <span className="text-base text-ink-soft line-through">{formatLkr(product.compareAtLkr)}</span>
             )}
           </div>
-
-          <p className="mt-5 text-sm text-ink-soft leading-relaxed whitespace-pre-line">{product.description}</p>
-
-          {product.highlights.length > 0 && (
-            <ul className="mt-5 space-y-1.5">
-              {product.highlights.map((h) => (
-                <li key={h} className="flex items-center gap-2 text-sm text-ink-soft">
-                  <span className="h-1 w-1 rounded-full bg-rose" /> {h}
-                </li>
-              ))}
-            </ul>
-          )}
 
           {product.variants.length > 1 && (
             <div className="mt-7">
@@ -147,15 +131,42 @@ export function ProductDetail({ product }: { product: Product }) {
             >
               {!variant.inStock ? "Out of stock" : added ? "Added to bag ✓" : "Add to bag"}
             </button>
+            <LoveButton id={product.id} name={product.name} className="h-12 w-12 shrink-0 border border-ink/15" />
           </div>
 
           <div className="mt-8 space-y-3 border-t border-ink/10 pt-6">
-            <div className="flex items-center gap-2.5 text-sm text-ink-soft">
-              <Truck className="h-4 w-4 text-rose" /> Island-wide delivery, 2–4 business days
+            <div className="flex items-center gap-2.5 text-sm">
+              <Truck className="h-4 w-4 shrink-0" />
+              <span>
+                {variant.priceLkr > FREE_SHIPPING_OVER_LKR
+                  ? "Free island-wide delivery"
+                  : `Free delivery on orders over ${formatLkr(FREE_SHIPPING_OVER_LKR)}`}
+                , 1–4 business days
+              </span>
             </div>
-            <div className="flex items-center gap-2.5 text-sm text-ink-soft">
-              <ShieldCheck className="h-4 w-4 text-rose" /> Pay with Koko or Dialog Genie at checkout
+            <div className="flex items-center gap-2.5 text-sm">
+              <ShieldCheck className="h-4 w-4 shrink-0" /> Koko, Dialog Genie or cash on delivery
             </div>
+            <div className="flex items-center gap-2.5 text-sm">
+              <RotateCcw className="h-4 w-4 shrink-0" />
+              <Link href="/shipping" className="underline">7-day returns on unopened items</Link>
+            </div>
+          </div>
+
+          <div className="mt-8 divide-y divide-line border-y border-line">
+            {descriptionSections(product.description).map((section, i) => (
+              <details key={section.title + i} open={i === 0} className="group py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between font-bold [&::-webkit-details-marker]:hidden">
+                  {section.title}
+                  <ChevronDown className="h-5 w-5 transition-transform group-open:rotate-180" />
+                </summary>
+                <div className="mt-2 space-y-2 text-sm leading-relaxed text-ink-soft">
+                  {section.lines.map((line, n) => (
+                    <p key={n}>{line}</p>
+                  ))}
+                </div>
+              </details>
+            ))}
           </div>
         </div>
       </div>

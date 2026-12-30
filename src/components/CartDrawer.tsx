@@ -6,13 +6,17 @@ import { useCart } from "@/lib/cart-context";
 import { products, formatLkr } from "@/lib/data";
 import { assetPath } from "@/lib/asset-path";
 import { ProductArt } from "./ProductArt";
+import { FreeShippingNote } from "./FreeShippingNote";
 import { cn } from "@/lib/cn";
 
 export function CartDrawer() {
   const { lines, isOpen, setIsOpen, updateQuantity, removeItem, subtotalLkr } = useCart();
 
   return (
-    <div className={cn("fixed inset-0 z-50", isOpen ? "pointer-events-auto" : "pointer-events-none")}>
+    <div
+      inert={!isOpen}
+      className={cn("fixed inset-0 z-50", isOpen ? "pointer-events-auto" : "pointer-events-none")}
+    >
       <div
         className={cn(
           "absolute inset-0 bg-ink/40 transition-opacity",
@@ -59,19 +63,25 @@ export function CartDrawer() {
                       <img
                         src={assetPath(product.image)}
                         alt={product.name}
-                        className="w-20 h-24 rounded-md shrink-0 bg-cream-deep object-contain"
+                        className="w-20 h-20 shrink-0 bg-cream-deep object-cover"
                       />
                     ) : (
                       <ProductArt
                         motif={product.motif}
                         palette={product.palette}
-                        className="w-20 h-24 rounded-md shrink-0 bg-cream-deep"
+                        className="w-20 h-20 shrink-0 bg-cream-deep"
                       />
                     )}
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="text-sm font-medium truncate">{product.name}</p>
+                          <Link
+                            href={`/product/${product.slug}`}
+                            onClick={() => setIsOpen(false)}
+                            className="block text-sm font-medium truncate hover:underline"
+                          >
+                            {product.name}
+                          </Link>
                           <p className="text-xs text-ink-soft">{variant.label}</p>
                         </div>
                         <button
@@ -113,7 +123,14 @@ export function CartDrawer() {
                 <span className="text-ink-soft">Subtotal</span>
                 <span className="font-semibold">{formatLkr(subtotalLkr)}</span>
               </div>
-              <p className="text-xs text-ink-soft">Shipping and payment calculated at checkout.</p>
+              <FreeShippingNote subtotalLkr={subtotalLkr} />
+              <Link
+                href="/cart"
+                onClick={() => setIsOpen(false)}
+                className="block text-center text-sm font-bold underline"
+              >
+                View bag
+              </Link>
               <Link
                 href="/checkout"
                 onClick={() => setIsOpen(false)}

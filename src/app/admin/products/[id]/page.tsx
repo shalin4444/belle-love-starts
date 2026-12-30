@@ -1,5 +1,6 @@
 "use client";
 
+import { categories } from "@/lib/data";
 import { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
 
@@ -104,11 +105,17 @@ export default function AdminProductEditPage({
           <label className="text-xs font-bold uppercase tracking-wide text-ink-soft block mb-1.5">
             Category
           </label>
-          <input
+          <select
             className="input"
             value={product.category}
             onChange={(e) => setProduct({ ...product, category: e.target.value })}
-          />
+          >
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.label}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
 

@@ -59,20 +59,20 @@ export default function AdminProductsPage() {
             <thead>
               <tr className="text-left text-xs font-bold uppercase tracking-wide text-ink-soft border-b border-line">
                 <th className="py-3 pr-4">Name</th>
-                <th className="py-3 pr-4">Brand</th>
-                <th className="py-3 pr-4">Category</th>
+                <th className="hidden py-3 pr-4 md:table-cell">Brand</th>
+                <th className="hidden py-3 pr-4 md:table-cell">Category</th>
                 <th className="py-3 pr-4">Price</th>
                 <th className="py-3 pr-4">Stock</th>
-                <th className="py-3 pr-4">Flags</th>
+                <th className="hidden py-3 pr-4 md:table-cell">Flags</th>
                 <th className="py-3" />
               </tr>
             </thead>
             <tbody>
               {products.map((p) => (
                 <tr key={p.id} className="border-b border-line/60">
-                  <td className="py-3 pr-4 max-w-[280px] truncate">{p.name}</td>
-                  <td className="py-3 pr-4">{p.brand}</td>
-                  <td className="py-3 pr-4 capitalize">{p.category}</td>
+                  <td className="py-3 pr-4 max-w-[140px] md:max-w-[280px] truncate">{p.name}</td>
+                  <td className="hidden py-3 pr-4 md:table-cell">{p.brand}</td>
+                  <td className="hidden py-3 pr-4 capitalize md:table-cell">{p.category}</td>
                   <td className="py-3 pr-4">{formatLkr(p.priceLkr)}</td>
                   <td className="py-3 pr-4">
                     {p.inStock ? (
@@ -81,7 +81,7 @@ export default function AdminProductsPage() {
                       <span className="text-xs font-bold text-rose">Out of stock</span>
                     )}
                   </td>
-                  <td className="py-3 pr-4 text-xs text-ink-soft">
+                  <td className="hidden py-3 pr-4 text-xs text-ink-soft md:table-cell">
                     {[p.isNew && "New", p.isBestseller && "Bestseller"].filter(Boolean).join(", ") || "—"}
                   </td>
                   <td className="py-3">

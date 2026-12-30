@@ -14,6 +14,8 @@ interface CartContextValue {
   setIsOpen: (open: boolean) => void;
   count: number;
   subtotalLkr: number;
+  /** False until the saved bag has been read, so pages don't flash "empty". */
+  hydrated: boolean;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -85,7 +87,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   return (
     <CartContext.Provider
-      value={{ lines, addItem, removeItem, updateQuantity, clear, isOpen, setIsOpen, count, subtotalLkr }}
+      value={{ lines, addItem, removeItem, updateQuantity, clear, isOpen, setIsOpen, count, subtotalLkr, hydrated }}
     >
       {children}
     </CartContext.Provider>

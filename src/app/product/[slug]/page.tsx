@@ -7,6 +7,15 @@ export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const product = getProductBySlug((await params).slug);
+  if (!product) return {};
+  return {
+    title: `${product.name} | Belle Love Starts`,
+    description: product.description.split("\n")[0].slice(0, 155),
+  };
+}
+
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const product = getProductBySlug(slug);
@@ -15,7 +24,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const related = getRelatedProducts(product);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div className="mx-auto max-w-[1280px] px-4 py-10 sm:py-14">
       <ProductDetail product={product} />
       {related.length > 0 && (
         <div className="mt-10">

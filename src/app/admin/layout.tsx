@@ -13,15 +13,18 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-      <div className="flex items-center justify-between mb-8">
+    <div className="mx-auto max-w-[1280px] px-4 py-10">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
         <h1 className="font-retail text-2xl uppercase tracking-tight text-ink">Admin</h1>
-        <nav className="flex gap-6 text-xs font-bold uppercase tracking-wide">
+        <nav className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-bold uppercase tracking-wide">
           <Link href="/admin/products" className="text-ink hover:text-rose transition-colors">
             Products
           </Link>
           <Link href="/admin/orders" className="text-ink hover:text-rose transition-colors">
             Orders
+          </Link>
+          <Link href="/admin/messages" className="text-ink hover:text-rose transition-colors">
+            Messages
           </Link>
           <Link href="/" className="text-ink-soft hover:text-rose transition-colors">
             Back to store

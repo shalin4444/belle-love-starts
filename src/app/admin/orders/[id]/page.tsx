@@ -66,7 +66,7 @@ export default function AdminOrderDetailPage({
         {new Date(order.createdAt).toLocaleString()}
       </p>
 
-      <div className="rounded-md border border-line p-5 mb-6">
+      <div className="rounded-sm border border-line p-5 mb-6">
         <h3 className="text-xs font-bold uppercase tracking-wide text-ink-soft mb-3">
           Shipping
         </h3>
@@ -76,7 +76,7 @@ export default function AdminOrderDetailPage({
         <p className="text-xs text-ink-soft mt-2 capitalize">Payment: {order.paymentMethod}</p>
       </div>
 
-      <div className="rounded-md border border-line p-5 mb-6">
+      <div className="rounded-sm border border-line p-5 mb-6">
         <h3 className="text-xs font-bold uppercase tracking-wide text-ink-soft mb-3">Items</h3>
         <div className="space-y-2">
           {order.items.map((it) => (
