@@ -14,14 +14,14 @@ import { Lock, ShoppingBag } from "lucide-react";
 type PaymentMethod = "koko" | "dialog-genie" | "cod";
 
 export default function CheckoutPage() {
-  const { lines, subtotalLkr, clear, hydrated } = useCart();
+  const { lines, subtotalLkr, discountLkr, clear, hydrated } = useCart();
   const router = useRouter();
   const [payment, setPayment] = useState<PaymentMethod>("koko");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const shipping = shippingFor(subtotalLkr);
-  const total = subtotalLkr + shipping;
+  const shipping = shippingFor(subtotalLkr - discountLkr);
+  const total = subtotalLkr - discountLkr + shipping;
 
   if (!hydrated) return <div className="py-40" />;
 
@@ -200,6 +200,12 @@ export default function CheckoutPage() {
                 <span>Subtotal</span>
                 <span>{formatLkr(subtotalLkr)}</span>
               </div>
+              {discountLkr > 0 && (
+                <div className="flex justify-between text-rose">
+                  <span>Extra 20% off sale items</span>
+                  <span>−{formatLkr(discountLkr)}</span>
+                </div>
+              )}
               <div className="flex justify-between text-ink-soft">
                 <span>Shipping</span>
                 <span>{shipping === 0 ? "Free" : formatLkr(shipping)}</span>

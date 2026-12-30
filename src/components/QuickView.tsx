@@ -58,7 +58,7 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
 
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-lg font-bold">{formatLkr(variant.priceLkr)}</span>
-            {product.compareAtLkr && product.compareAtLkr > variant.priceLkr && (
+            {product.compareAtLkr && variant.priceLkr === product.priceLkr && (
               <span className="text-sm text-ink-soft line-through">{formatLkr(product.compareAtLkr)}</span>
             )}
           </div>

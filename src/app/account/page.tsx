@@ -213,6 +213,12 @@ function OrderHistory() {
               </div>
             ))}
           </div>
+          {o.subtotalLkr + o.shippingLkr > o.totalLkr && (
+            <div className="flex justify-between text-sm text-rose border-t border-line pt-3">
+              <span>Discount</span>
+              <span>−{formatLkr(o.subtotalLkr + o.shippingLkr - o.totalLkr)}</span>
+            </div>
+          )}
           <div className="flex justify-between text-sm text-ink-soft border-t border-line pt-3 pb-1">
             <span>Shipping</span>
             <span>{o.shippingLkr ? formatLkr(o.shippingLkr) : "Free"}</span>

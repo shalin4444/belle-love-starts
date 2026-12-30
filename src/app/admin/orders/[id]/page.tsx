@@ -93,6 +93,12 @@ export default function AdminOrderDetailPage({
             <span>Subtotal</span>
             <span>{formatLkr(order.subtotalLkr)}</span>
           </div>
+          {order.subtotalLkr + order.shippingLkr > order.totalLkr && (
+            <div className="flex justify-between text-rose">
+              <span>Discount</span>
+              <span>−{formatLkr(order.subtotalLkr + order.shippingLkr - order.totalLkr)}</span>
+            </div>
+          )}
           <div className="flex justify-between text-ink-soft">
             <span>Shipping</span>
             <span>{formatLkr(order.shippingLkr)}</span>

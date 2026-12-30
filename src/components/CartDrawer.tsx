@@ -10,7 +10,7 @@ import { FreeShippingNote } from "./FreeShippingNote";
 import { cn } from "@/lib/cn";
 
 export function CartDrawer() {
-  const { lines, isOpen, setIsOpen, updateQuantity, removeItem, subtotalLkr } = useCart();
+  const { lines, isOpen, setIsOpen, updateQuantity, removeItem, subtotalLkr, discountLkr } = useCart();
 
   return (
     <div
@@ -123,7 +123,13 @@ export function CartDrawer() {
                 <span className="text-ink-soft">Subtotal</span>
                 <span className="font-semibold">{formatLkr(subtotalLkr)}</span>
               </div>
-              <FreeShippingNote subtotalLkr={subtotalLkr} />
+              {discountLkr > 0 && (
+                <div className="flex justify-between text-sm text-rose">
+                  <span>Extra 20% off sale items</span>
+                  <span>−{formatLkr(discountLkr)}</span>
+                </div>
+              )}
+              <FreeShippingNote subtotalLkr={subtotalLkr - discountLkr} />
               <Link
                 href="/cart"
                 onClick={() => setIsOpen(false)}

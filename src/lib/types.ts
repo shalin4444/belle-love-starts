@@ -4,7 +4,8 @@ export type ProductCategory =
   | "fragrance"
   | "haircare"
   | "bath-body"
-  | "wellness";
+  | "wellness"
+  | "baby-care";
 
 export type ProductMotif =
   | "bottle"
@@ -34,6 +35,7 @@ export interface Product {
   motif: ProductMotif;
   palette: [string, string]; // gradient pair for placeholder art
   image?: string; // real product photo path, when sourced from the original site
+  gallery?: string[]; // further photos, shown under the main one
   priceLkr: number;
   compareAtLkr?: number | null;
   rating: number;

@@ -227,6 +227,7 @@ def main():
         ("tile-fragrance", "victorias-secret-pure-seduction-mist-250ml", ((236, 214, 244), (190, 150, 212))),
         ("tile-bath-body", "neutrogena-intense-repair-body-lotion-250ml", ((214, 232, 250), (160, 194, 232))),
         ("tile-wellness", "gold-apple-cider-vinegar-60-gummies", ((214, 240, 228), (142, 200, 182))),
+        ("tile-baby-care", "johnsons-baby-lotion-500ml", ((255, 236, 214), (246, 200, 160))),
     ]:
         lineup(name, [(slug, 0.5, 0.9, 0.78)], (480, 480), colors)
 

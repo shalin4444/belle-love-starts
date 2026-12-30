@@ -10,8 +10,9 @@ import { shippingFor } from "@/lib/store";
 import { FreeShippingNote } from "@/components/FreeShippingNote";
 
 export default function CartPage() {
-  const { lines, updateQuantity, removeItem, subtotalLkr, hydrated } = useCart();
-  const shipping = shippingFor(subtotalLkr);
+  const { lines, updateQuantity, removeItem, subtotalLkr, discountLkr, hydrated } = useCart();
+  const goodsLkr = subtotalLkr - discountLkr;
+  const shipping = shippingFor(goodsLkr);
 
   if (!hydrated) return <div className="py-40" />;
 
@@ -97,13 +98,19 @@ export default function CartPage() {
           <div className="rounded-sm bg-cream-deep p-6 lg:sticky lg:top-40">
             <h2 className="font-bold text-lg mb-4">Order summary</h2>
             <div className="mb-5">
-              <FreeShippingNote subtotalLkr={subtotalLkr} />
+              <FreeShippingNote subtotalLkr={goodsLkr} />
             </div>
             <div className="space-y-2.5 text-sm">
               <div className="flex justify-between text-ink-soft">
                 <span>Subtotal</span>
                 <span>{formatLkr(subtotalLkr)}</span>
               </div>
+              {discountLkr > 0 && (
+                <div className="flex justify-between text-rose">
+                  <span>Extra 20% off sale items</span>
+                  <span>−{formatLkr(discountLkr)}</span>
+                </div>
+              )}
               <div className="flex justify-between text-ink-soft">
                 <span>Shipping</span>
                 <span>{shipping === 0 ? "Free" : formatLkr(shipping)}</span>
@@ -111,7 +118,7 @@ export default function CartPage() {
             </div>
             <div className="border-t border-ink/10 mt-4 pt-4 flex justify-between font-semibold">
               <span>Total</span>
-              <span>{formatLkr(subtotalLkr + shipping)}</span>
+              <span>{formatLkr(goodsLkr + shipping)}</span>
             </div>
             <Link
               href="/checkout"

@@ -3,7 +3,7 @@ import { inArray } from "drizzle-orm";
 import { db } from "@/db/client";
 import { products, productVariants, orders, orderItems } from "@/db/schema";
 import { auth } from "@/auth";
-import { shippingFor } from "@/lib/store";
+import { saleDiscountFor, shippingFor } from "@/lib/store";
 
 interface CheckoutLine {
   slug: string;
@@ -103,8 +103,17 @@ export async function POST(req: Request) {
   }
 
   const subtotalLkr = resolved.reduce((sum, l) => sum + l.unitPriceLkr * l.quantity, 0);
-  const shippingLkr = shippingFor(subtotalLkr);
-  const totalLkr = subtotalLkr + shippingLkr;
+  const discountLkr = saleDiscountFor(
+    resolved.map((l) => ({
+      priceLkr: l.unitPriceLkr,
+      basePriceLkr: dbProducts.find((p) => p.id === l.productId)?.priceLkr,
+      compareAtLkr: dbProducts.find((p) => p.id === l.productId)?.compareAtLkr,
+      quantity: l.quantity,
+    })),
+  );
+  // Free delivery is judged on what the shopper actually pays for the goods.
+  const shippingLkr = shippingFor(subtotalLkr - discountLkr);
+  const totalLkr = subtotalLkr - discountLkr + shippingLkr;
 
   const [order] = await db
     .insert(orders)

@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from "react";
 import { CartLine, Product } from "./types";
 import { products } from "./data";
+import { saleDiscountFor } from "./store";
 
 interface CartContextValue {
   lines: CartLine[];
@@ -14,6 +15,8 @@ interface CartContextValue {
   setIsOpen: (open: boolean) => void;
   count: number;
   subtotalLkr: number;
+  /** Extra money off sale items; subtract from the subtotal. */
+  discountLkr: number;
   /** False until the saved bag has been read, so pages don't flash "empty". */
   hydrated: boolean;
 }
@@ -85,9 +88,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }, 0);
   }, [lines]);
 
+  const discountLkr = useMemo(
+    () =>
+      saleDiscountFor(
+        lines.flatMap((line) => {
+          const product = products.find((p) => p.id === line.productId);
+          const variant = product?.variants.find((v) => v.id === line.variantId);
+          if (!product || !variant) return [];
+          return [{ priceLkr: variant.priceLkr, basePriceLkr: product.priceLkr, compareAtLkr: product.compareAtLkr, quantity: line.quantity }];
+        }),
+      ),
+    [lines],
+  );
+
   return (
     <CartContext.Provider
-      value={{ lines, addItem, removeItem, updateQuantity, clear, isOpen, setIsOpen, count, subtotalLkr, hydrated }}
+      value={{ lines, addItem, removeItem, updateQuantity, clear, isOpen, setIsOpen, count, subtotalLkr, discountLkr, hydrated }}
     >
       {children}
     </CartContext.Provider>

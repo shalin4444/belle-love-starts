@@ -15,7 +15,8 @@ import { Minus, Plus, Truck, ShieldCheck, RotateCcw, ChevronRight, ChevronDown }
 
 export function ProductDetail({ product }: { product: Product }) {
   const { addItem } = useCart();
-  const [variantId, setVariantId] = useState(product.variants[0].id);
+  const [variantId, setVariantId] = useState((product.variants.find((v) => v.inStock) ?? product.variants[0]).id);
+  const [photo, setPhoto] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
 
@@ -42,16 +43,30 @@ export function ProductDetail({ product }: { product: Product }) {
       </nav>
 
       <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
-        <div className="self-start overflow-hidden bg-cream-deep lg:sticky lg:top-40">
-          {product.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={assetPath(product.image)}
-              alt={product.name}
-              className="aspect-square w-full object-cover"
-            />
-          ) : (
-            <ProductArt motif={product.motif} palette={product.palette} className="aspect-square" />
+        <div className="self-start lg:sticky lg:top-40">
+          <div className="overflow-hidden bg-cream-deep">
+            {product.image ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={assetPath(photo ?? product.image)} alt={product.name} className="aspect-square w-full object-cover" />
+            ) : (
+              <ProductArt motif={product.motif} palette={product.palette} className="aspect-square" />
+            )}
+          </div>
+          {product.image && product.gallery && product.gallery.length > 0 && (
+            <div className="mt-3 flex gap-2">
+              {[product.image, ...product.gallery].map((src, i) => (
+                <button
+                  key={src}
+                  onClick={() => setPhoto(src)}
+                  aria-label={`Show photo ${i + 1}`}
+                  aria-pressed={src === (photo ?? product.image)}
+                  className="h-16 w-16 border border-line aria-pressed:border-ink"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={assetPath(src)} alt="" className="h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
           )}
         </div>
 
@@ -83,7 +98,7 @@ export function ProductDetail({ product }: { product: Product }) {
 
           <div className="mt-6 flex items-baseline gap-3">
             <span className="text-2xl font-semibold text-ink">{formatLkr(variant.priceLkr)}</span>
-            {product.compareAtLkr && (
+            {product.compareAtLkr && variant.priceLkr === product.priceLkr && (
               <span className="text-base text-ink-soft line-through">{formatLkr(product.compareAtLkr)}</span>
             )}
           </div>

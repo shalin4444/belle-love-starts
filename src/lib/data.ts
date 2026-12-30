@@ -3,15 +3,9 @@ import rawProducts from "./generated/products.json";
 import rawBrands from "./generated/brands.json";
 import productImages from "./generated/product-images.json";
 
-// Real catalog imported from the client's Laravel/MySQL export (dubasrkl_belle),
-// cleaned and classified by src/lib/data source script. Product photography is
-// sourced from the live bellelovestarts.com storefront, matched by slug (and a
-// handful of malformed legacy slugs would need a name-based match instead) —
-// see product-images.json. 419 of 437 products have a real photo; the rest
-// (currently delisted on the source site) fall back to the ProductArt
-// placeholder. Ratings/review counts are placeholders too: the source `rate`
-// column wasn't a real star rating, and the only review data found in the old
-// DB was bot/comment spam, so there is no real review set to carry over yet.
+// Catalogue originally imported from the store's database export, then synced
+// with prices, sizes, stock and sale prices from bellelovestarts.com. There are
+// no genuine reviews to show yet, so reviewCount is 0 and stars stay hidden.
 const imageMap = productImages as Record<string, string>;
 export const products: Product[] = (rawProducts as Product[]).map((p) => ({
   ...p,
@@ -26,6 +20,7 @@ export const categories: { id: ProductCategory; label: string; blurb: string }[]
   { id: "fragrance", label: "Fragrance", blurb: "Signature scents & body mists" },
   { id: "bath-body", label: "Bath & Body", blurb: "Everyday rituals" },
   { id: "wellness", label: "Wellness", blurb: "Vitamins & daily supplements" },
+  { id: "baby-care", label: "Baby Care", blurb: "Feeding, bathing & mum essentials" },
 ];
 
 export function getProductBySlug(slug: string) {
