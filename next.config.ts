@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
   },
   basePath: isGithubPagesBuild ? `/${repoName}` : undefined,
   assetPrefix: isGithubPagesBuild ? `/${repoName}/` : undefined,
+  // Exposed to client code so hardcoded <img src="/products/..."> references
+  // (public/ files aren't rewritten by basePath the way next/image or next/link are)
+  // can be prefixed correctly at render time — see src/lib/asset-path.ts.
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGithubPagesBuild ? `/${repoName}` : "",
+  },
   turbopack: {
     rules: {
       "*.css": {

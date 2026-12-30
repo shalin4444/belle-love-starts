@@ -1,15 +1,22 @@
 import { Product, ProductCategory, Brand } from "./types";
 import rawProducts from "./generated/products.json";
 import rawBrands from "./generated/brands.json";
+import productImages from "./generated/product-images.json";
 
 // Real catalog imported from the client's Laravel/MySQL export (dubasrkl_belle),
 // cleaned and classified by src/lib/data source script. Product photography is
-// still pending (images folder not yet provided), so cards use the abstract
-// ProductArt placeholders keyed by inferred category/motif until real photos
-// are wired in. Ratings/review counts are placeholders too: the source `rate`
+// sourced from the live bellelovestarts.com storefront, matched by slug (and a
+// handful of malformed legacy slugs would need a name-based match instead) —
+// see product-images.json. 419 of 437 products have a real photo; the rest
+// (currently delisted on the source site) fall back to the ProductArt
+// placeholder. Ratings/review counts are placeholders too: the source `rate`
 // column wasn't a real star rating, and the only review data found in the old
 // DB was bot/comment spam, so there is no real review set to carry over yet.
-export const products: Product[] = rawProducts as Product[];
+const imageMap = productImages as Record<string, string>;
+export const products: Product[] = (rawProducts as Product[]).map((p) => ({
+  ...p,
+  image: imageMap[p.slug],
+}));
 export const brands: Brand[] = rawBrands as Brand[];
 
 export const categories: { id: ProductCategory; label: string; blurb: string }[] = [

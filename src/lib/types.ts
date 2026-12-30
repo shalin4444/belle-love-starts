@@ -33,6 +33,7 @@ export interface Product {
   category: ProductCategory;
   motif: ProductMotif;
   palette: [string, string]; // gradient pair for placeholder art
+  image?: string; // real product photo path, when sourced from the original site
   priceLkr: number;
   compareAtLkr?: number | null;
   rating: number;

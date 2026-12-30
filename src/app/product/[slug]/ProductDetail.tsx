@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Product } from "@/lib/types";
 import { formatLkr } from "@/lib/data";
+import { assetPath } from "@/lib/asset-path";
 import { ProductArt } from "@/components/ProductArt";
 import { useCart } from "@/lib/cart-context";
 import { Star, Minus, Plus, Truck, ShieldCheck, ChevronRight } from "lucide-react";
@@ -34,7 +35,16 @@ export function ProductDetail({ product }: { product: Product }) {
 
       <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
         <div className="rounded-md bg-cream-deep overflow-hidden">
-          <ProductArt motif={product.motif} palette={product.palette} className="aspect-square" />
+          {product.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={assetPath(product.image)}
+              alt={product.name}
+              className="aspect-square w-full object-contain"
+            />
+          ) : (
+            <ProductArt motif={product.motif} palette={product.palette} className="aspect-square" />
+          )}
         </div>
 
         <div>

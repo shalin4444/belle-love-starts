@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Product } from "@/lib/types";
 import { formatLkr } from "@/lib/data";
+import { assetPath } from "@/lib/asset-path";
 import { ProductArt } from "./ProductArt";
 import { useCart } from "@/lib/cart-context";
 import { Star, Heart } from "lucide-react";
@@ -15,11 +16,21 @@ export function ProductCard({ product }: { product: Product }) {
     <div className="group relative">
       <Link href={`/product/${product.slug}`} className="block">
         <div className="relative overflow-hidden rounded-md bg-cream-deep">
-          <ProductArt
-            motif={product.motif}
-            palette={product.palette}
-            className="aspect-square transition-transform duration-500 group-hover:scale-[1.03]"
-          />
+          {product.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={assetPath(product.image)}
+              alt={product.name}
+              className="aspect-square w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+              loading="lazy"
+            />
+          ) : (
+            <ProductArt
+              motif={product.motif}
+              palette={product.palette}
+              className="aspect-square transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          )}
           <div className="absolute top-2 left-2 flex flex-col gap-1 items-start">
             {!product.inStock && (
               <span className="bg-ink-soft text-cream text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-sm">
