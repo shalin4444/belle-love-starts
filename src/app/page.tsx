@@ -12,14 +12,14 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <TrustStrip />
-      <CategoryStrip />
       <FeaturedProducts
-        title="Bestsellers"
-        subtitle="Loved again and again"
+        title="Chosen for you"
+        subtitle="Bestsellers loved again and again"
         products={bestsellers}
         viewAllHref="/shop"
       />
+      <TrustStrip />
+      <CategoryStrip />
       <FeaturedProducts
         title="New arrivals"
         subtitle="Just landed"
