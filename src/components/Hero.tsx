@@ -15,7 +15,7 @@ const slides = [
     bg: "bg-rose",
     text: "text-cream",
     sub: "text-cream/80",
-    image: "/products/laneige-lip-sleeping-mask-3g.webp",
+    image: "/marketing/sale-banner.webp",
   },
   {
     eyebrow: "New Season Edit",
@@ -26,7 +26,7 @@ const slides = [
     bg: "bg-blush",
     text: "text-ink",
     sub: "text-ink-soft",
-    image: "/products/the-ordinary-niacinamide-10-zinc-1.webp",
+    image: "/marketing/niacinamide-banner.webp",
   },
   {
     eyebrow: "Just Landed",
@@ -37,7 +37,7 @@ const slides = [
     bg: "bg-ink",
     text: "text-cream",
     sub: "text-cream/70",
-    image: "/products/victorias-secret-harvest-moon-gaze-mist-250ml.webp",
+    image: "/marketing/fragrance-banner.webp",
   },
   {
     eyebrow: "Loved Again and Again",
@@ -48,7 +48,7 @@ const slides = [
     bg: "bg-cream-deep",
     text: "text-ink",
     sub: "text-ink-soft",
-    image: "/products/cerave-hydrating-hyaluronic-acid-serum-30ml.webp",
+    image: "/marketing/bestsellers-banner.webp",
   },
   {
     eyebrow: "Beauty From Within",
@@ -59,7 +59,7 @@ const slides = [
     bg: "bg-rose-dark",
     text: "text-cream",
     sub: "text-cream/80",
-    image: "/products/now-glutathione-skin-brightener-30-capsules.webp",
+    image: "/marketing/wellness-banner.webp",
   },
 ];
 
@@ -83,9 +83,9 @@ export function Hero() {
           <Link
             key={s.title}
             href={s.href}
-            className={`group relative shrink-0 snap-start overflow-hidden ${s.bg} w-[82vw] sm:w-[46vw] lg:w-[32vw] xl:w-[27vw] flex flex-col`}
+            className={`group relative shrink-0 snap-start overflow-hidden ${s.bg} w-[72vw] sm:w-[40vw] lg:w-[27vw] xl:w-[23vw] flex flex-col`}
           >
-            <div className="relative aspect-[4/5] sm:aspect-[3/4] overflow-hidden">
+            <div className="relative h-[150px] sm:h-[190px] lg:h-[220px] overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={assetPath(s.image)}
@@ -93,15 +93,15 @@ export function Hero() {
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
-            <div className="p-6 sm:p-7 flex-1 flex flex-col justify-center">
-              <span className={`block text-[11px] font-bold uppercase tracking-[0.15em] mb-2 ${s.sub}`}>
+            <div className="p-4 sm:p-5 flex-1 flex flex-col justify-center">
+              <span className={`block text-[10px] font-bold uppercase tracking-[0.15em] mb-1.5 ${s.sub}`}>
                 {s.eyebrow}
               </span>
-              <h2 className={`font-retail text-xl sm:text-2xl uppercase leading-tight mb-2 ${s.text}`}>
+              <h2 className={`font-retail text-base sm:text-lg uppercase leading-tight mb-1.5 ${s.text}`}>
                 {s.title}
               </h2>
-              <p className={`text-sm mb-4 max-w-[30ch] ${s.sub}`}>{s.body}</p>
-              <span className={`inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide ${s.text} group-hover:gap-2.5 transition-all`}>
+              <p className={`text-xs mb-3 max-w-[28ch] ${s.sub}`}>{s.body}</p>
+              <span className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide ${s.text} group-hover:gap-2.5 transition-all`}>
                 {s.cta} <span aria-hidden>›</span>
               </span>
             </div>
