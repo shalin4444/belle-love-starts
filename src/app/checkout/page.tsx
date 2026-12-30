@@ -18,6 +18,7 @@ export default function CheckoutPage() {
   const router = useRouter();
   const [payment, setPayment] = useState<PaymentMethod>("koko");
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const shipping = lines.length > 0 ? SHIPPING_FLAT_LKR : 0;
   const total = subtotalLkr + shipping;
@@ -34,15 +35,53 @@ export default function CheckoutPage() {
     );
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setError(null);
     setSubmitting(true);
-    // Placeholder: real build wires this to the backend + the chosen
-    // payment gateway (Koko / Dialog Genie) instead of simulating locally.
-    setTimeout(() => {
+
+    const form = new FormData(e.currentTarget);
+    const checkoutLines = lines
+      .map((line) => {
+        const product = products.find((p) => p.id === line.productId);
+        const variant = product?.variants.find((v) => v.id === line.variantId);
+        if (!product || !variant) return null;
+        return {
+          slug: product.slug,
+          variantLabel: variant.label,
+          quantity: line.quantity,
+        };
+      })
+      .filter((l): l is NonNullable<typeof l> => l !== null);
+
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lines: checkoutLines,
+          shipping: {
+            name: form.get("fullName"),
+            email: form.get("email"),
+            phone: form.get("phone"),
+            address: `${form.get("address")}, ${form.get("postalCode")}, ${form.get("province")}`,
+            city: form.get("city"),
+          },
+          paymentMethod: payment,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error ?? "Something went wrong placing your order.");
+        setSubmitting(false);
+        return;
+      }
       clear();
       router.push("/checkout/success");
-    }, 900);
+    } catch {
+      setError("Something went wrong. Please try again.");
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -54,19 +93,19 @@ export default function CheckoutPage() {
           <section>
             <h2 className="font-display text-lg mb-4">Contact</h2>
             <div className="grid sm:grid-cols-2 gap-4">
-              <input required placeholder="Full name" className="input" />
-              <input required type="email" placeholder="Email address" className="input" />
-              <input required type="tel" placeholder="Phone number" className="input sm:col-span-2" />
+              <input required name="fullName" placeholder="Full name" className="input" />
+              <input required name="email" type="email" placeholder="Email address" className="input" />
+              <input required name="phone" type="tel" placeholder="Phone number" className="input sm:col-span-2" />
             </div>
           </section>
 
           <section>
             <h2 className="font-display text-lg mb-4">Shipping address</h2>
             <div className="grid sm:grid-cols-2 gap-4">
-              <input required placeholder="Address" className="input sm:col-span-2" />
-              <input required placeholder="City" className="input" />
-              <input required placeholder="Postal code" className="input" />
-              <select required className="input sm:col-span-2" defaultValue="">
+              <input required name="address" placeholder="Address" className="input sm:col-span-2" />
+              <input required name="city" placeholder="City" className="input" />
+              <input required name="postalCode" placeholder="Postal code" className="input" />
+              <select required name="province" className="input sm:col-span-2" defaultValue="">
                 <option value="" disabled>Province</option>
                 <option>Western</option>
                 <option>Central</option>
@@ -113,6 +152,8 @@ export default function CheckoutPage() {
               ))}
             </div>
           </section>
+
+          {error && <p className="text-sm text-rose">{error}</p>}
 
           <button
             type="submit"

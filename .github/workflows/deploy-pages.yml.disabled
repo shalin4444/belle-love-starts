@@ -1,3 +1,7 @@
+# RETIRED: this app now has real API routes (auth, cart, orders, admin)
+# and needs a server runtime, so GitHub Pages' static hosting can no
+# longer serve it. The project deploys to Vercel instead. Keeping this
+# file (renamed so GitHub Actions won't run it) for reference only.
 name: Deploy to GitHub Pages
 
 on:
