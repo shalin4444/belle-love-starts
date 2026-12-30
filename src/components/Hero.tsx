@@ -12,9 +12,6 @@ const slides = [
     body: "Use code ENJOY20. Free island-wide delivery on every order.",
     cta: "Shop sale",
     href: "/shop",
-    bg: "bg-rose",
-    text: "text-cream",
-    sub: "text-cream/80",
     image: "/marketing/sale-banner.webp",
   },
   {
@@ -23,9 +20,6 @@ const slides = [
     body: "Barrier-loving serums and dew drops for a glow that lasts all day.",
     cta: "Shop skincare",
     href: "/shop?category=skincare",
-    bg: "bg-blush",
-    text: "text-ink",
-    sub: "text-ink-soft",
     image: "/marketing/niacinamide-banner.webp",
   },
   {
@@ -34,9 +28,6 @@ const slides = [
     body: "Layer-ready eau de parfums, discovery sets and travel sprays.",
     cta: "Shop fragrance",
     href: "/shop?category=fragrance",
-    bg: "bg-ink",
-    text: "text-cream",
-    sub: "text-cream/70",
     image: "/marketing/fragrance-banner.webp",
   },
   {
@@ -45,9 +36,6 @@ const slides = [
     body: "The serums, cleansers and creams our customers keep repurchasing.",
     cta: "Shop bestsellers",
     href: "/shop",
-    bg: "bg-cream-deep",
-    text: "text-ink",
-    sub: "text-ink-soft",
     image: "/marketing/bestsellers-banner.webp",
   },
   {
@@ -56,9 +44,6 @@ const slides = [
     body: "Supplements and tonics to support skin, hair and nails.",
     cta: "Shop wellness",
     href: "/shop?category=wellness",
-    bg: "bg-rose-dark",
-    text: "text-cream",
-    sub: "text-cream/80",
     image: "/marketing/wellness-banner.webp",
   },
 ];
@@ -83,25 +68,24 @@ export function Hero() {
           <Link
             key={s.title}
             href={s.href}
-            className={`group relative shrink-0 snap-start overflow-hidden ${s.bg} w-[72vw] sm:w-[40vw] lg:w-[27vw] xl:w-[23vw] flex flex-col`}
+            className="group relative shrink-0 snap-start overflow-hidden rounded-sm aspect-[3/4] w-[64vw] sm:w-[36vw] lg:w-[22vw] xl:w-[18vw]"
           >
-            <div className="relative h-[150px] sm:h-[190px] lg:h-[220px] overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={assetPath(s.image)}
-                alt={s.title}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            </div>
-            <div className="p-4 sm:p-5 flex-1 flex flex-col justify-center">
-              <span className={`block text-[10px] font-bold uppercase tracking-[0.15em] mb-1.5 ${s.sub}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={assetPath(s.image)}
+              alt={s.title}
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/5 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+              <span className="block text-[10px] font-bold uppercase tracking-[0.15em] mb-1.5 text-cream/85">
                 {s.eyebrow}
               </span>
-              <h2 className={`font-retail text-base sm:text-lg uppercase leading-tight mb-1.5 ${s.text}`}>
+              <h2 className="font-retail text-base sm:text-lg uppercase leading-tight mb-1.5 text-cream">
                 {s.title}
               </h2>
-              <p className={`text-xs mb-3 max-w-[28ch] ${s.sub}`}>{s.body}</p>
-              <span className={`inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide ${s.text} group-hover:gap-2.5 transition-all`}>
+              <p className="text-xs mb-3 max-w-[26ch] text-cream/80">{s.body}</p>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-cream group-hover:gap-2.5 transition-all">
                 {s.cta} <span aria-hidden>›</span>
               </span>
             </div>
@@ -113,7 +97,7 @@ export function Hero() {
         type="button"
         onClick={() => scrollByAmount(-1)}
         aria-label="Previous slide"
-        className="hidden sm:flex absolute left-3 top-[38%] -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-cream/90 shadow-md hover:bg-cream transition-colors"
+        className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-cream/90 shadow-md hover:bg-cream transition-colors"
       >
         <ChevronLeft className="h-5 w-5 text-ink" />
       </button>
@@ -121,7 +105,7 @@ export function Hero() {
         type="button"
         onClick={() => scrollByAmount(1)}
         aria-label="Next slide"
-        className="hidden sm:flex absolute right-3 top-[38%] -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-cream/90 shadow-md hover:bg-cream transition-colors"
+        className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-cream/90 shadow-md hover:bg-cream transition-colors"
       >
         <ChevronRight className="h-5 w-5 text-ink" />
       </button>
