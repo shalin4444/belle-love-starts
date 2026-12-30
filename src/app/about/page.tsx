@@ -7,8 +7,8 @@ export default function AboutPage() {
     <div>
       <section className="texture-veil bg-cream-deep">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center">
-          <span className="text-xs uppercase tracking-[0.2em] text-rose font-medium">Our story</span>
-          <h1 className="font-display text-3xl sm:text-5xl mt-4 leading-tight">
+          <span className="text-xs uppercase tracking-[0.2em] text-rose font-bold">Our story</span>
+          <h1 className="font-retail text-3xl sm:text-5xl uppercase mt-4 leading-tight">
             Beauty should feel like
             <br />a small, daily kindness to yourself.
           </h1>
@@ -40,9 +40,9 @@ export default function AboutPage() {
           { motif: "jar" as const, palette: ["#c7973f", "#241c1f"] as [string, string], title: "Honest pricing", text: "No inflated discounts, ever." },
           { motif: "spray" as const, palette: ["#7e2c41", "#c7973f"] as [string, string], title: "Made to last", text: "Full-size products you&apos;ll actually finish." },
         ].map((v) => (
-          <div key={v.title} className="rounded-2xl bg-cream-deep p-7">
+          <div key={v.title} className="rounded-md bg-cream-deep p-7">
             <ProductArt motif={v.motif} palette={v.palette} className="h-20 w-16 mb-4" />
-            <h3 className="font-display text-lg">{v.title}</h3>
+            <h3 className="font-retail uppercase text-base tracking-tight">{v.title}</h3>
             <p className="text-sm text-ink-soft mt-1.5">{v.text}</p>
           </div>
         ))}

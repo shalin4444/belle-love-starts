@@ -8,7 +8,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10">
           <div className="col-span-2">
-            <div className="font-display text-xl mb-3">Belle Love Starts</div>
+            <div className="font-retail text-lg uppercase tracking-tight mb-3">Belle Love Starts</div>
             <p className="text-sm text-cream/70 max-w-xs">
               Thoughtfully made beauty essentials, for skin, self and everyday ritual.
             </p>

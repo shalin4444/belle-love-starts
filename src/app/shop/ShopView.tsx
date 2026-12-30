@@ -61,7 +61,7 @@ export function ShopView() {
   const FilterPanel = (
     <div className="space-y-7">
       <div>
-        <p className="text-xs uppercase tracking-wider text-ink-soft mb-3">Category</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-ink mb-3">Category</p>
         <div className="space-y-2">
           {categories.map((c) => (
             <label key={c.id} className="flex items-center gap-2.5 text-sm cursor-pointer">
@@ -78,7 +78,7 @@ export function ShopView() {
       </div>
 
       <div>
-        <p className="text-xs uppercase tracking-wider text-ink-soft mb-3">Brand</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-ink mb-3">Brand</p>
         <div className="space-y-2 max-h-72 overflow-y-auto pr-1 scrollbar-none">
           {visibleBrands.map((b) => (
             <label key={b.slug} className="flex items-center gap-2.5 text-sm cursor-pointer">
@@ -122,7 +122,7 @@ export function ShopView() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       <div className="mb-8">
-        <h1 className="font-display text-3xl sm:text-4xl text-ink">Shop all</h1>
+        <h1 className="font-retail text-2xl sm:text-3xl uppercase tracking-tight text-ink">Shop all</h1>
         <p className="text-sm text-ink-soft mt-2">{filtered.length} products</p>
       </div>
 
@@ -158,7 +158,7 @@ export function ShopView() {
           {filtered.length === 0 ? (
             <p className="text-sm text-ink-soft py-20 text-center">No products match these filters.</p>
           ) : (
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-10 sm:gap-x-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 sm:gap-x-5">
               {filtered.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
@@ -177,12 +177,12 @@ export function ShopView() {
         <div className="absolute inset-0 bg-ink/40" onClick={() => setMobileFiltersOpen(false)} />
         <div
           className={cn(
-            "absolute bottom-0 left-0 right-0 bg-cream rounded-t-3xl p-6 transition-transform duration-300 max-h-[80vh] overflow-y-auto",
+            "absolute bottom-0 left-0 right-0 bg-cream rounded-t-md p-6 transition-transform duration-300 max-h-[80vh] overflow-y-auto",
             mobileFiltersOpen ? "translate-y-0" : "translate-y-full"
           )}
         >
           <div className="flex items-center justify-between mb-5">
-            <span className="font-display text-lg">Filter</span>
+            <span className="font-retail uppercase text-base">Filter</span>
             <button onClick={() => setMobileFiltersOpen(false)} aria-label="Close filters">
               <X className="h-5 w-5" />
             </button>

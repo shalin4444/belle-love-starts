@@ -33,32 +33,32 @@ export function ProductDetail({ product }: { product: Product }) {
       </nav>
 
       <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
-        <div className="rounded-3xl bg-cream-deep overflow-hidden">
+        <div className="rounded-md bg-cream-deep overflow-hidden">
           <ProductArt motif={product.motif} palette={product.palette} className="aspect-square" />
         </div>
 
         <div>
           <div className="flex gap-1.5 mb-3">
             {!product.inStock && (
-              <span className="bg-ink-soft text-cream text-[10px] uppercase tracking-wider px-2 py-1 rounded-full">
+              <span className="bg-ink-soft text-cream text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-sm">
                 Out of stock
               </span>
             )}
             {product.inStock && product.isNew && (
-              <span className="bg-ink text-cream text-[10px] uppercase tracking-wider px-2 py-1 rounded-full">New</span>
+              <span className="bg-ink text-cream text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-sm">New</span>
             )}
             {product.inStock && product.isBestseller && (
-              <span className="bg-gold text-ink text-[10px] uppercase tracking-wider px-2 py-1 rounded-full">Bestseller</span>
+              <span className="bg-rose text-cream text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-sm">Bestseller</span>
             )}
           </div>
 
           <Link
             href={`/shop?brand=${product.brandSlug}`}
-            className="text-xs uppercase tracking-wider text-rose hover:underline"
+            className="text-xs font-bold uppercase tracking-wider text-ink hover:text-rose"
           >
             {product.brand}
           </Link>
-          <h1 className="font-display text-3xl sm:text-4xl text-ink leading-tight mt-1">{product.name}</h1>
+          <h1 className="font-retail text-2xl sm:text-3xl text-ink leading-tight mt-1">{product.name}</h1>
           {product.sku && <p className="text-ink-soft/60 mt-1 text-xs">SKU: {product.sku}</p>}
 
           <div className="flex items-center gap-2 mt-3 text-sm">

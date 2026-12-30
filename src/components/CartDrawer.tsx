@@ -25,8 +25,8 @@ export function CartDrawer() {
           isOpen ? "translate-x-0" : "translate-x-full"
         )}
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-ink/10">
-          <span className="font-display text-lg">Your bag ({lines.length})</span>
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line">
+          <span className="font-retail uppercase text-base">Your bag ({lines.length})</span>
           <button onClick={() => setIsOpen(false)} aria-label="Close cart">
             <X className="h-5 w-5" />
           </button>
@@ -56,7 +56,7 @@ export function CartDrawer() {
                     <ProductArt
                       motif={product.motif}
                       palette={product.palette}
-                      className="w-20 h-24 rounded-xl shrink-0 bg-cream-deep"
+                      className="w-20 h-24 rounded-md shrink-0 bg-cream-deep"
                     />
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between gap-2">

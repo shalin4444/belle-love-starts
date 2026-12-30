@@ -8,11 +8,11 @@ const messages = [
 export function AnnouncementBar() {
   const loop = [...messages, ...messages];
   return (
-    <div className="bg-ink text-cream text-xs tracking-wide overflow-hidden">
+    <div className="bg-ink text-cream text-[11px] font-semibold uppercase tracking-wider overflow-hidden">
       <div className="flex gap-16 whitespace-nowrap py-2 animate-marquee">
         {loop.map((m, i) => (
           <span key={i} className="inline-flex items-center gap-2">
-            <span className="h-1 w-1 rounded-full bg-gold" />
+            <span className="h-1 w-1 rounded-full bg-rose" />
             {m}
           </span>
         ))}

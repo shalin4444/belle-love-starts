@@ -3,8 +3,8 @@
 export function Newsletter() {
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20">
-      <div className="texture-veil relative rounded-3xl bg-ink text-cream px-6 sm:px-14 py-14 sm:py-16 text-center overflow-hidden">
-        <h2 className="font-display text-2xl sm:text-3xl">Join the inner circle</h2>
+      <div className="texture-veil relative rounded-md bg-ink text-cream px-6 sm:px-14 py-14 sm:py-16 text-center overflow-hidden">
+        <h2 className="font-retail text-2xl sm:text-3xl uppercase tracking-tight">Join the inner circle</h2>
         <p className="mt-3 text-sm text-cream/70 max-w-md mx-auto">
           New launches, restock alerts and the occasional discount — no spam, ever.
         </p>
