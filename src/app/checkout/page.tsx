@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useCart } from "@/lib/cart-context";
 import { products, formatLkr } from "@/lib/data";
 import { ProductArt } from "@/components/ProductArt";
+import { assetPath } from "@/lib/asset-path";
 import { cn } from "@/lib/cn";
 import { Lock, ShoppingBag } from "lucide-react";
 
@@ -174,7 +175,16 @@ export default function CheckoutPage() {
                 if (!product || !variant) return null;
                 return (
                   <div key={`${line.productId}-${line.variantId}`} className="flex gap-3">
-                    <ProductArt motif={product.motif} palette={product.palette} className="w-14 h-16 rounded-lg bg-cream shrink-0" />
+                    {product.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={assetPath(product.image)}
+                        alt={product.name}
+                        className="w-14 h-16 rounded-lg bg-cream shrink-0 object-contain"
+                      />
+                    ) : (
+                      <ProductArt motif={product.motif} palette={product.palette} className="w-14 h-16 rounded-lg bg-cream shrink-0" />
+                    )}
                     <div className="flex-1 min-w-0 text-sm">
                       <p className="truncate">{product.name}</p>
                       <p className="text-xs text-ink-soft">{variant.label} &times; {line.quantity}</p>

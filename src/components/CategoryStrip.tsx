@@ -1,23 +1,14 @@
 import Link from "next/link";
 import { categories } from "@/lib/data";
-import { ProductArt } from "./ProductArt";
-import { ProductMotif } from "@/lib/types";
+import { assetPath } from "@/lib/asset-path";
 
-const categoryMotif: Record<string, ProductMotif> = {
-  skincare: "dropper",
-  makeup: "lipstick",
-  fragrance: "spray",
-  haircare: "bottle",
-  "bath-body": "jar",
-  wellness: "capsule",
-};
-const categoryPalette: Record<string, [string, string]> = {
-  skincare: ["#c6115f", "#f6e4bb"],
-  makeup: ["#9c0e4b", "#e0a52c"],
-  fragrance: ["#0c0c0d", "#c6115f"],
-  haircare: ["#e0a52c", "#0c0c0d"],
-  "bath-body": ["#f6e4bb", "#c6115f"],
-  wellness: ["#6b6b70", "#f6e4bb"],
+const categoryImage: Record<string, string> = {
+  skincare: "/products/cetaphil-oily-skin-cleanser.webp",
+  makeup: "/products/revolution-elf-candy-cane-lip-gloss.webp",
+  fragrance: "/products/victorias-secret-violet-lily-mist-250ml.webp",
+  haircare: "/products/garnier-hair-food-mask-watermelon-400ml.webp",
+  "bath-body": "/products/neutrogena-deep-moisture-body-lotion-400ml.webp",
+  wellness: "/products/now-glutathione-skin-brightener-30-capsules.webp",
 };
 
 export function CategoryStrip() {
@@ -34,10 +25,11 @@ export function CategoryStrip() {
             className="group flex flex-col items-center text-center shrink-0 w-20 sm:w-24"
           >
             <div className="h-20 w-20 sm:h-24 sm:w-24 rounded-full bg-cream-deep overflow-hidden flex items-center justify-center ring-1 ring-line group-hover:ring-ink transition-all">
-              <ProductArt
-                motif={categoryMotif[c.id]}
-                palette={categoryPalette[c.id]}
-                className="h-12 w-10 sm:h-14 sm:w-11 transition-transform duration-300 group-hover:-translate-y-0.5"
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={assetPath(categoryImage[c.id])}
+                alt={c.label}
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
               />
             </div>
             <span className="text-xs font-bold uppercase tracking-wide text-ink mt-2.5">{c.label}</span>

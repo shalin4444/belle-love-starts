@@ -1,4 +1,4 @@
-import { ProductArt } from "@/components/ProductArt";
+import { assetPath } from "@/lib/asset-path";
 
 export const metadata = { title: "Our Story | Belle Love Starts" };
 
@@ -36,12 +36,15 @@ export default function AboutPage() {
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-20 grid sm:grid-cols-3 gap-6">
         {[
-          { motif: "dropper" as const, palette: ["#a23b55", "#e7d2a7"] as [string, string], title: "Considered formulas", text: "Fewer ingredients, chosen on purpose." },
-          { motif: "jar" as const, palette: ["#c7973f", "#241c1f"] as [string, string], title: "Honest pricing", text: "No inflated discounts, ever." },
-          { motif: "spray" as const, palette: ["#7e2c41", "#c7973f"] as [string, string], title: "Made to last", text: "Full-size products you&apos;ll actually finish." },
+          { image: "/products/medik8-c-tetra-radiance-serum.webp", title: "Considered formulas", text: "Fewer ingredients, chosen on purpose." },
+          { image: "/products/sudocrem-antiseptic-healing-cream.webp", title: "Honest pricing", text: "No inflated discounts, ever." },
+          { image: "/products/victorias-secret-passion-flowers-mist-250ml.webp", title: "Made to last", text: "Full-size products you&apos;ll actually finish." },
         ].map((v) => (
           <div key={v.title} className="rounded-md bg-cream-deep p-7">
-            <ProductArt motif={v.motif} palette={v.palette} className="h-20 w-16 mb-4" />
+            <div className="h-20 w-16 mb-4 rounded-md overflow-hidden bg-cream">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={assetPath(v.image)} alt={v.title} className="h-full w-full object-cover" />
+            </div>
             <h3 className="font-retail uppercase text-base tracking-tight">{v.title}</h3>
             <p className="text-sm text-ink-soft mt-1.5">{v.text}</p>
           </div>

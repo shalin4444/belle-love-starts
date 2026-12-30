@@ -5,6 +5,7 @@ import { Minus, Plus, X, ShoppingBag, ArrowRight } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { products, formatLkr } from "@/lib/data";
 import { ProductArt } from "@/components/ProductArt";
+import { assetPath } from "@/lib/asset-path";
 
 export default function CartPage() {
   const { lines, updateQuantity, removeItem, subtotalLkr } = useCart();
@@ -35,11 +36,20 @@ export default function CartPage() {
             return (
               <div key={`${line.productId}-${line.variantId}`} className="flex gap-4 py-6 first:pt-0">
                 <Link href={`/product/${product.slug}`} className="shrink-0">
-                  <ProductArt
-                    motif={product.motif}
-                    palette={product.palette}
-                    className="w-24 h-28 sm:w-28 sm:h-32 rounded-xl bg-cream-deep"
-                  />
+                  {product.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={assetPath(product.image)}
+                      alt={product.name}
+                      className="w-24 h-28 sm:w-28 sm:h-32 rounded-xl bg-cream-deep object-contain"
+                    />
+                  ) : (
+                    <ProductArt
+                      motif={product.motif}
+                      palette={product.palette}
+                      className="w-24 h-28 sm:w-28 sm:h-32 rounded-xl bg-cream-deep"
+                    />
+                  )}
                 </Link>
                 <div className="flex-1 min-w-0 flex flex-col justify-between">
                   <div className="flex justify-between gap-3">

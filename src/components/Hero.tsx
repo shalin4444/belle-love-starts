@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ProductArt } from "./ProductArt";
+import { assetPath } from "@/lib/asset-path";
 
 const tiles = [
   {
@@ -11,8 +11,7 @@ const tiles = [
     bg: "bg-rose",
     text: "text-cream",
     sub: "text-cream/80",
-    motif: "lipstick" as const,
-    palette: ["#fce7ef", "#ffffff"] as [string, string],
+    image: "/products/laneige-lip-sleeping-mask-3g.webp",
   },
   {
     eyebrow: "New Season Edit",
@@ -23,8 +22,7 @@ const tiles = [
     bg: "bg-blush",
     text: "text-ink",
     sub: "text-ink-soft",
-    motif: "dropper" as const,
-    palette: ["#c6115f", "#9c0e4b"] as [string, string],
+    image: "/products/the-ordinary-niacinamide-10-zinc-1.webp",
   },
   {
     eyebrow: "Just Landed",
@@ -35,8 +33,7 @@ const tiles = [
     bg: "bg-ink",
     text: "text-cream",
     sub: "text-cream/70",
-    motif: "spray" as const,
-    palette: ["#e0a52c", "#f6e4bb"] as [string, string],
+    image: "/products/victorias-secret-harvest-moon-gaze-mist-250ml.webp",
   },
 ];
 
@@ -51,11 +48,14 @@ export function Hero() {
             className={`group relative overflow-hidden rounded-md ${t.bg} min-h-[320px] sm:min-h-[380px] flex flex-col justify-between p-6`}
           >
             <div className="flex justify-center pt-2">
-              <ProductArt
-                motif={t.motif}
-                palette={t.palette}
-                className="h-28 w-24 transition-transform duration-500 group-hover:-translate-y-1"
-              />
+              <div className="h-32 w-28 rounded-xl bg-cream shadow-sm overflow-hidden flex items-center justify-center transition-transform duration-500 group-hover:-translate-y-1">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={assetPath(t.image)}
+                  alt={t.title}
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
             <div>
               <span className={`block text-[11px] font-bold uppercase tracking-[0.15em] mb-2 ${t.sub}`}>
