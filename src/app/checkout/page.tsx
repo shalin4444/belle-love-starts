@@ -1,0 +1,175 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useCart } from "@/lib/cart-context";
+import { products, formatLkr } from "@/lib/data";
+import { ProductArt } from "@/components/ProductArt";
+import { cn } from "@/lib/cn";
+import { Lock, ShoppingBag } from "lucide-react";
+
+type PaymentMethod = "koko" | "dialog-genie" | "cod";
+
+const SHIPPING_FLAT_LKR = 450;
+
+export default function CheckoutPage() {
+  const { lines, subtotalLkr, clear } = useCart();
+  const router = useRouter();
+  const [payment, setPayment] = useState<PaymentMethod>("koko");
+  const [submitting, setSubmitting] = useState(false);
+
+  const shipping = lines.length > 0 ? SHIPPING_FLAT_LKR : 0;
+  const total = subtotalLkr + shipping;
+
+  if (lines.length === 0) {
+    return (
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 text-center">
+        <ShoppingBag className="h-10 w-10 mx-auto text-ink-soft" />
+        <h1 className="font-display text-2xl mt-5">Nothing to check out yet</h1>
+        <Link href="/shop" className="btn-primary inline-block mt-7 px-7 py-3 rounded-full text-sm">
+          Browse products
+        </Link>
+      </div>
+    );
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    // Placeholder: real build wires this to the backend + the chosen
+    // payment gateway (Koko / Dialog Genie) instead of simulating locally.
+    setTimeout(() => {
+      clear();
+      router.push("/checkout/success");
+    }, 900);
+  };
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <h1 className="font-display text-3xl sm:text-4xl mb-10">Checkout</h1>
+
+      <form onSubmit={handleSubmit} className="grid lg:grid-cols-3 gap-10">
+        <div className="lg:col-span-2 space-y-10">
+          <section>
+            <h2 className="font-display text-lg mb-4">Contact</h2>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <input required placeholder="Full name" className="input" />
+              <input required type="email" placeholder="Email address" className="input" />
+              <input required type="tel" placeholder="Phone number" className="input sm:col-span-2" />
+            </div>
+          </section>
+
+          <section>
+            <h2 className="font-display text-lg mb-4">Shipping address</h2>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <input required placeholder="Address" className="input sm:col-span-2" />
+              <input required placeholder="City" className="input" />
+              <input required placeholder="Postal code" className="input" />
+              <select required className="input sm:col-span-2" defaultValue="">
+                <option value="" disabled>Province</option>
+                <option>Western</option>
+                <option>Central</option>
+                <option>Southern</option>
+                <option>Northern</option>
+                <option>Eastern</option>
+                <option>North Western</option>
+                <option>North Central</option>
+                <option>Uva</option>
+                <option>Sabaragamuwa</option>
+              </select>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="font-display text-lg mb-4">Payment method</h2>
+            <div className="space-y-3">
+              {(
+                [
+                  { id: "koko", label: "Koko", detail: "Pay in 3 interest-free instalments" },
+                  { id: "dialog-genie", label: "Dialog Genie", detail: "Pay securely with your Dialog wallet" },
+                  { id: "cod", label: "Cash on delivery", detail: "Pay when your order arrives" },
+                ] as { id: PaymentMethod; label: string; detail: string }[]
+              ).map((opt) => (
+                <label
+                  key={opt.id}
+                  className={cn(
+                    "flex items-center gap-4 rounded-2xl border px-5 py-4 cursor-pointer transition-colors",
+                    payment === opt.id ? "border-rose bg-blush/40" : "border-ink/15"
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name="payment"
+                    checked={payment === opt.id}
+                    onChange={() => setPayment(opt.id)}
+                    className="h-4 w-4 text-rose focus:ring-rose"
+                  />
+                  <div>
+                    <p className="text-sm font-medium">{opt.label}</p>
+                    <p className="text-xs text-ink-soft">{opt.detail}</p>
+                  </div>
+                </label>
+              ))}
+            </div>
+          </section>
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="btn-primary w-full lg:hidden py-3.5 rounded-full text-sm font-medium flex items-center justify-center gap-2 disabled:opacity-60"
+          >
+            <Lock className="h-4 w-4" /> {submitting ? "Placing order…" : `Place order · ${formatLkr(total)}`}
+          </button>
+        </div>
+
+        <div className="lg:col-span-1">
+          <div className="rounded-2xl bg-cream-deep p-6 sticky top-28">
+            <h2 className="font-display text-lg mb-5">Order summary</h2>
+            <div className="space-y-4 max-h-64 overflow-y-auto pr-1 scrollbar-none">
+              {lines.map((line) => {
+                const product = products.find((p) => p.id === line.productId);
+                const variant = product?.variants.find((v) => v.id === line.variantId);
+                if (!product || !variant) return null;
+                return (
+                  <div key={`${line.productId}-${line.variantId}`} className="flex gap-3">
+                    <ProductArt motif={product.motif} palette={product.palette} className="w-14 h-16 rounded-lg bg-cream shrink-0" />
+                    <div className="flex-1 min-w-0 text-sm">
+                      <p className="truncate">{product.name}</p>
+                      <p className="text-xs text-ink-soft">{variant.label} &times; {line.quantity}</p>
+                    </div>
+                    <span className="text-sm shrink-0">{formatLkr(variant.priceLkr * line.quantity)}</span>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="border-t border-ink/10 mt-5 pt-4 space-y-2 text-sm">
+              <div className="flex justify-between text-ink-soft">
+                <span>Subtotal</span>
+                <span>{formatLkr(subtotalLkr)}</span>
+              </div>
+              <div className="flex justify-between text-ink-soft">
+                <span>Shipping</span>
+                <span>{formatLkr(shipping)}</span>
+              </div>
+              <div className="flex justify-between font-semibold text-base pt-2 border-t border-ink/10">
+                <span>Total</span>
+                <span>{formatLkr(total)}</span>
+              </div>
+            </div>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="btn-primary w-full mt-6 py-3.5 rounded-full text-sm font-medium hidden lg:flex items-center justify-center gap-2 disabled:opacity-60"
+            >
+              <Lock className="h-4 w-4" /> {submitting ? "Placing order…" : "Place order"}
+            </button>
+            <p className="text-[11px] text-ink-soft text-center mt-3">
+              Payments are processed securely by Koko / Dialog Genie.
+            </p>
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+}
