@@ -97,7 +97,7 @@ export function Hero() {
         type="button"
         onClick={() => scrollByAmount(-1)}
         aria-label="Previous slide"
-        className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-cream/90 shadow-md hover:bg-cream transition-colors"
+        className="hidden sm:flex absolute left-3 top-[30%] -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-cream/90 shadow-md hover:bg-cream transition-colors"
       >
         <ChevronLeft className="h-5 w-5 text-ink" />
       </button>
@@ -105,7 +105,7 @@ export function Hero() {
         type="button"
         onClick={() => scrollByAmount(1)}
         aria-label="Next slide"
-        className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-cream/90 shadow-md hover:bg-cream transition-colors"
+        className="hidden sm:flex absolute right-3 top-[30%] -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full bg-cream/90 shadow-md hover:bg-cream transition-colors"
       >
         <ChevronRight className="h-5 w-5 text-ink" />
       </button>
